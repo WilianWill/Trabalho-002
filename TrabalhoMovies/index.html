@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+
+    <link rel="stylesheet" href="../styles/login.css" />
+  </head>
+  <body>
+    <h1>Bem vido ao Movie App</h1>
+    <div class="login-container">
+      <div class="login-title">Entrar</div>
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="username">Usuário</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            autocomplete="username"
+            required
+          />
+          <div class="error-message" id="userError"></div>
+        </div>
+        <div class="form-group">
+          <label for="password">Senha</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            autocomplete="current-password"
+            required
+          />
+          <div class="error-message" id="passError"></div>
+        </div>
+        <button type="submit" class="login-btn">Login</button>
+      </form>
+    </div>
+    <footer>
+      <p>Por Wilian Lima</p>
+    </footer>
+    <dialog id="modal">
+      <span id="modal_message"></span>
+    </dialog>
+    <script>
+      const classMates = [
+        { name: "Wilian", password: 12345 },
+        { name: "Andre", password: 12355 },
+        { name: "Lilian", password: 11223 },
+      ];
+
+      const loginForm = document.getElementById("loginForm");
+      const userError = document.getElementById("userError");
+      const passError = document.getElementById("passError");
+      const modal = document.getElementById("modal");
+      const message = document.getElementById("modal_message");
+
+      modal.addEventListener("click", () => {
+        modal.close();
+      });
+
+      loginForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        userError.textContent = "";
+        passError.textContent = "";
+        const username = loginForm.username.value.trim();
+        const password = Number(loginForm.password.value.trim());
+        let encontrado = false;
+
+        if (!username) {
+          userError.textContent = "Digite o usuário.";
+          return;
+        }
+        if (!password) {
+          passError.textContent = "Digite a senha.";
+          return;
+        }
+
+        for (let i = 0; i < classMates.length; i++) {
+          if (
+            username === classMates[i].name &&
+            password === classMates[i].password
+          ) {
+            encontrado = true;
+            break;
+          }
+        }
+
+        if (encontrado) {
+          message.innerHTML = "Usuário encontrado! Logado com sucesso!";
+          modal.showModal();
+          setTimeout(() => {
+            modal.close();
+            window.location.href = "./pages/Home.html";
+          }, 1500);
+        } else {
+          passError.textContent = "Usuário ou senha incorretos.";
+        }
+      });
+    </script>
+  </body>
+</html>
